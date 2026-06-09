@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install Frontend Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install Backend Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install AI Dependencies",
+      "type": "shell",
+      "command": "python -m venv .venv; .venv\\Scripts\\python -m pip install -r requirements.txt",
+      "options": { "cwd": "${workspaceFolder}/ai-service" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start All Services",
+      "dependsOn": ["Start Backend", "Start AI Service", "Start Frontend"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start AI Service",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python app.py",
+      "options": { "cwd": "${workspaceFolder}/ai-service" },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
